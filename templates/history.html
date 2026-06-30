@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Meeting History</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <h1>Meeting History</h1>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+    <br><br>
+
+    {% for meeting in meetings %}
+
+    <div class="meeting-card">
+
+        <h3>Meeting Code</h3>
+
+        <p>{{ meeting.meeting_code }}</p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+
+</html>

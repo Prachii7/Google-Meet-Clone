@@ -1,0 +1,246 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f8f9fa;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:white;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+}
+
+.logo h2 {
+    font-size: 24px;
+}
+
+nav a{
+    text-decoration:none;
+    color:black;
+    margin-left:20px;
+    font-weight:bold;
+}
+
+.hero{
+    text-align:center;
+    margin-top:120px;
+}
+
+.hero h1{
+    font-size:48px;
+    color:#1a73e8;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+    color:#555;
+}
+
+.buttons{
+    margin-top:40px;
+}
+
+button{
+    padding:15px 30px;
+    margin:10px;
+    border:none;
+    border-radius:8px;
+    background:#1a73e8;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1558b0;
+}
+
+footer{
+    margin-top:150px;
+    text-align:center;
+    padding:20px;
+    background:white;
+}
+
+.dashboard-container {
+    width: 80%;
+    max-width: 700px;
+    margin: 60px auto;
+    text-align: center;
+    padding: 40px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.dashboard-container h1 {
+    color: #202124;
+    margin-bottom: 15px;
+}
+
+.dashboard-container p {
+    color: #5f6368;
+    margin-bottom: 30px;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.button-container button {
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #1a73e8;
+    color: white;
+    cursor: pointer;
+}
+
+.button-container button:hover {
+    background-color: #1558b0;
+}
+
+.create-btn{
+    background-color: #34A853;
+}
+
+.create-btn:hover{
+    background-color: #2d8f47;
+}
+
+.join-btn{
+    background-color: #1A73E8;
+}
+
+.join-btn:hover{
+    background-color: #1558b0;
+}
+
+.history-btn{
+    background-color: #5F6368;
+}
+
+.history-btn:hover{
+    background-color: #4a4d50;
+}
+
+.profile-btn{
+    background-color: #FBBC04;
+    color: black;
+}
+
+.profile-btn:hover{
+    background-color: #e2a900;
+}
+
+.logout-btn{
+    background-color: #EA4335;
+}
+
+.logout-btn:hover{
+    background-color: #c62828;
+}
+
+.meeting-container {
+    width: 80%;
+    max-width: 700px;
+    margin: 60px auto;
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.meeting-container h1 {
+    color: #1A73E8;
+}
+
+.meeting-container h2 {
+    margin-top: 30px;
+}
+
+.meeting-container h3 {
+    font-size: 32px;
+    letter-spacing: 5px;
+    color: #34A853;
+    margin-bottom: 30px;
+}
+
+.meeting-container button {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+    padding: 15px;
+    font-size: 18px;
+}
+
+.button-container input{
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    box-sizing:border-box;
+}
+
+.meeting-card{
+    background:#e8f0fe;
+    border:2px solid #1a73e8;
+    border-radius:10px;
+    padding:20px;
+    margin-top:20px;
+}
+
+.meeting-card h3{
+    color:#1a73e8;
+    margin-bottom:10px;
+}
+
+.meeting-card p{
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* Add to style.css to style basic forms */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 300px;
+    margin: 0 auto;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+label {
+    font-weight: bold;
+    color: #333;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Welcome to Google Meet Clone</h1>
+
+        <h2>Welcome {{ user_name }}</h2>
+
+        <p>
+            Start a new meeting or join an existing one.
+        </p>
+
+        <div class="button-container">
+
+            <form action="/create-meeting" method="post">
+                <button class="create-btn">
+                    Create Meeting
+                </button>
+            </form>
+
+            <form action="/join-meeting" method="post">
+
+                <input type="text" name="meeting_code" placeholder="Enter Meeting Code" required>
+
+                <button class="join-btn">
+                    Join Meeting
+                </button>
+
+            </form>
+            <a href="/history" class="history-btn"
+                style="text-decoration:none; padding:15px; border-radius:8px; text-align:center; color:white;">Meeting
+                History</a>
+
+            <button class="profile-btn">
+                Profile
+            </button>
+
+
+            <a href="/logout" class="logout-btn"
+                style="text-decoration:none; padding:15px; border-radius:8px; text-align:center; color:white;">Logout</a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
