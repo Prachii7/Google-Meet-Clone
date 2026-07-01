@@ -300,3 +300,25 @@ label {
     font-weight: bold;
     margin-top: 15px;
 }
+
+.meeting-timer{
+    margin-top:20px;
+    text-align:center;
+}
+
+.meeting-timer h2{
+    font-size:32px;
+    color:#0b57d0;
+}
+
+.video-container{
+    margin-top:30px;
+    text-align:center;
+}
+
+#localVideo{
+    width:600px;
+    max-width:100%;
+    border-radius:12px;
+    border:3px solid #0b57d0;
+}

@@ -8,12 +8,12 @@
 
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<script src="/static/js/script.js"></script>
 
 <body>
+
     <div class="meeting-container">
+
         <h1>Meeting Created Successfully</h1>
-        <h2>Your Meeting Code</h2>
 
         <h2>
             Meeting Code:
@@ -25,11 +25,49 @@
         </button>
 
         <p id="copyMessage" class="copy-message"></p>
-        <div class="button-container">
-            <button>Copy Meeting Code</button>
-            <button>Join Meeting</button>
-            <a href="/dashboard"><button>Back to Dashboard</button></a>
+
+        <br>
+
+        <button id="startMeeting" class="create-btn">
+            Start Meeting
+        </button>
+
+        <div class="meeting-timer">
+            <h3>⏱ Meeting Duration</h3>
+            <h2 id="timer">00:00</h2>
         </div>
+
+        <div class="video-container">
+            <video id="localVideo" autoplay playsinline muted>
+            </video>
+        </div>
+
+        <br>
+
+        <button id="toggleCamera" class="create-btn">
+            Turn Camera Off
+        </button>
+
+        <button id="toggleMic" class="join-btn">
+            Mute Microphone
+        </button>
+
+        <button id="shareScreen" class="create-btn">
+            Share Screen
+        </button>
+
+        <button id="backCamera" class="join-btn">
+            Back to Camera
+        </button>
+
+        <button id="endMeeting" class="create-btn">
+            End Meeting
+        </button>
+
+    </div>
+
+    <script src="/static/js/script.js"></script>
+
 </body>
 
 </html>
