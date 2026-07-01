@@ -224,13 +224,12 @@ footer{
     font-weight:bold;
 }
 
-/* Add to style.css to style basic forms */
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 300px;
-    margin: 0 auto;
+.form-container{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    width:300px;
+    margin:0 auto;
 }
 
 input {
@@ -243,4 +242,61 @@ input {
 label {
     font-weight: bold;
     color: #333;
+}
+
+.profile-card{
+    margin-top:30px;
+    width:90%;
+    margin-left:auto;
+    margin-right:auto;
+    background:white;
+    border:1px solid #ddd;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.profile-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px;
+    border-bottom:1px solid #ddd;
+}
+
+.profile-row strong{
+    color:#1a73e8;
+    font-size:18px;
+}
+
+.profile-row span{
+    font-size:18px;
+    font-weight:bold;
+    color:#333;
+}
+
+.profile-row:last-child{
+    border-bottom:none;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.history-table th, .history-table td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.history-table th {
+    background-color: #1a73e8;
+    color: white;
+}
+
+.copy-message{
+    color: green;
+    font-weight: bold;
+    margin-top: 15px;
 }

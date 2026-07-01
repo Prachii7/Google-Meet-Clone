@@ -189,7 +189,11 @@ def history(request: Request):
 
     meetings = db.query(Meeting).filter(
         Meeting.host_id == request.session["user_id"]
+    ).order_by(
+        Meeting.created_at.desc()
     ).all()
+
+    meeting_count = len(meetings)
 
     db.close()
 
@@ -197,6 +201,38 @@ def history(request: Request):
         request=request,
         name="history.html",
         context={
-            "meetings": meetings
+            "meetings": meetings,
+            "meeting_count": meeting_count
         }
+    )
+
+@app.get("/profile")
+def profile(request: Request):
+
+    if "user_id" not in request.session:
+        return RedirectResponse(
+            url="/login",
+            status_code=303
+        )
+
+    db = SessionLocal()
+
+    user = db.query(User).filter(
+        User.id == request.session["user_id"]
+    ).first()
+
+    meeting_count = db.query(Meeting).filter(
+        Meeting.host_id == user.id
+    ).count()
+
+    db.close()
+
+    return templates.TemplateResponse(
+        request=request,
+        name="profile.html",
+        context={
+            "user": user,
+            "meeting_count": meeting_count
+        }
+
     )

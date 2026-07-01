@@ -9,28 +9,50 @@
 
 <body>
 
-<div class="dashboard-container">
+    <div class="dashboard-container">
 
-    <h1>Meeting History</h1>
+        <h1>Meeting History</h1>
 
-    <a href="/dashboard">Back to Dashboard</a>
+        <h3>Total Meetings : {{ meeting_count }}</h3>
 
-    <br><br>
+        <p>Your previously created meetings</p>
 
-    {% for meeting in meetings %}
+        <a href="/dashboard" class="create-btn"
+            style="display:inline-block; margin:5px 0; text-decoration:none; padding:12px 20px; border-radius:8px; color:white;">
+            Back to Dashboard
+        </a>
 
-    <div class="meeting-card">
+        <hr style="margin:15px 0;">
 
-        <h3>Meeting Code</h3>
+        {% if meetings %}
 
-        <p>{{ meeting.meeting_code }}</p>
+        <table class="history-table">
 
+            <tr>
+                <th>S.No.</th>
+                <th>Meeting Code</th>
+                <th>Created At</th>
+                <th>Join Again</th>
+            </tr>
+            {% for meeting in meetings %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ meeting.meeting_code }}</td>
+                <td>{{ meeting.created_at.strftime("%d-%m-%Y %I:%M %p") }}</td>
+                <td>
+                    <form action="/join-meeting" method="post" style="display:inline;">
+                        <input type="hidden" name="meeting_code" value="{{ meeting.meeting_code }}">
+                        <button class="join-btn" style="padding: 5px 15px;">Join</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+        {% else %}
+        <h3>No meetings found.</h3>
+        {% endif %}
     </div>
-
-    {% endfor %}
-
-</div>
-
 </body>
 
 </html>

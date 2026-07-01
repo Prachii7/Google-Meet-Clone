@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Profile</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+
+        <h1>👤 My Profile</h1>
+        <p>Your account information</p>
+
+        <div class="profile-card">
+
+            <div class="profile-row">
+                <strong>Name</strong>
+                <span>{{ user.name }}</span>
+            </div>
+
+            <div class="profile-row">
+                <strong>Email</strong>
+                <span>{{ user.email }}</span>
+            </div>
+
+            <div class="profile-row">
+                <strong>User ID</strong>
+                <span>{{ user.id }}</span>
+            </div>
+
+            <div class="profile-row">
+                <strong>Total Meetings</strong>
+                <span>{{ meeting_count }}</span>
+            </div>
+
+        </div>
+
+        <a href="/dashboard" class="create-btn"
+            style="display:inline-block; margin-top:25px; text-decoration:none; padding:15px 25px; border-radius:8px; color:white;">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

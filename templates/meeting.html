@@ -8,17 +8,28 @@
 
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
+<script src="/static/js/script.js"></script>
 
 <body>
     <div class="meeting-container">
         <h1>Meeting Created Successfully</h1>
         <h2>Your Meeting Code</h2>
-        <h3>{{ code }}</h3>
+
+        <h2>
+            Meeting Code:
+            <span id="meetingCode">{{ code }}</span>
+        </h2>
+
+        <button onclick="copyMeetingCode()" class="create-btn">
+            Copy Meeting Code
+        </button>
+
+        <p id="copyMessage" class="copy-message"></p>
         <div class="button-container">
             <button>Copy Meeting Code</button>
             <button>Join Meeting</button>
             <a href="/dashboard"><button>Back to Dashboard</button></a>
-    </div>
+        </div>
 </body>
 
 </html>
