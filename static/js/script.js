@@ -176,3 +176,40 @@ document.getElementById("backCamera").onclick = function () {
     }
 
 };
+
+document.getElementById("sendMessage").onclick = function () {
+
+    const input =
+        document.getElementById("chatInput");
+
+    const chatBox =
+        document.getElementById("chatBox");
+
+    if(input.value.trim() === ""){
+        return;
+    }
+
+    const message =
+        document.createElement("p");
+
+    message.innerHTML =
+        "<b>You:</b> " + input.value;
+
+    chatBox.appendChild(message);
+
+    input.value = "";
+
+    chatBox.scrollTop =
+        chatBox.scrollHeight;
+
+};
+
+document.getElementById("chatInput").addEventListener("keypress", function(event){
+
+    if(event.key === "Enter"){
+
+        document.getElementById("sendMessage").click();
+
+    }
+
+});
