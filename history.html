@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting History</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <div class="dashboard-container">
+            <div class="profile-hero">
+                <div class="avatar-circle">H</div>
+                <div>
+                    <p class="eyebrow">Records</p>
+                    <h1>Meeting History</h1>
+                    <p>Revisit previous rooms and continue where you left off.</p>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <div class="history-summary">
+                    <div>
+                        <h3>Total Meetings</h3>
+                        <p>{{ meeting_count }}</p>
+                    </div>
+                    <a href="/dashboard" class="create-btn history-back-btn">Back to Dashboard</a>
+                </div>
+
+                {% if meetings %}
+                <table class="history-table">
+                    <tr>
+                        <th>S.No.</th>
+                        <th>Meeting Code</th>
+                        <th>Created At</th>
+                        <th>Join Again</th>
+                    </tr>
+                    {% for meeting in meetings %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ meeting.meeting_code }}</td>
+                        <td>{{ meeting.created_at.strftime("%d-%m-%Y %I:%M %p") }}</td>
+                        <td>
+                            <form action="/join-meeting" method="post">
+                                <input type="hidden" name="meeting_code" value="{{ meeting.meeting_code }}">
+                                <button class="join-btn history-join-btn">Join</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+                {% else %}
+                <div class="empty-state">
+                    <p>No meetings found yet.</p>
+                    <a href="/dashboard" class="history-btn">Create your first meeting</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

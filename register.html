@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="auth-shell">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="brand-badge">G</div>
+                <div>
+                    <p class="eyebrow">Get started</p>
+                    <h1>Create your account</h1>
+                </div>
+            </div>
+            <p class="auth-copy">Join the workspace and start hosting secure meetings in minutes.</p>
+
+            <form action="/register" method="post" class="form-container">
+                <label for="name">Name</label>
+                <input id="name" type="text" name="name" placeholder="Your full name" required>
+
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" placeholder="you@example.com" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" placeholder="Choose a strong password" required>
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p class="auth-footer">Already have an account? <a href="/login">Sign in</a></p>
+        </div>
+    </div>
+</body>
+</html>
