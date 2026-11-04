@@ -5,93 +5,159 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meeting Room</title>
-
     <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/meeting.css">
 </head>
 
 <body>
+    <div id="notification" class="notification" aria-live="polite"></div>
 
-    <div class="meeting-container">
+    <div class="meeting-shell">
+        <header class="meeting-header">
+            <div class="brand-block">
+                <div class="brand-mark">G</div>
+                <div>
+                    <p class="eyebrow">Google Meet Clone</p>
+                    <h1>Meeting Room</h1>
+                </div>
+            </div>
 
-        <h1>Meeting Created Successfully</h1>
+            <div class="header-actions">
+                <div class="meeting-code-pill">
+                    <span class="pill-label">Code</span>
+                    <span id="meetingCode">{{ code }}</span>
+                    <button type="button" class="copy-btn" onclick="copyMeetingCode()">Copy</button>
+                </div>
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    <span id="meetingStatus">Preparing</span>
+                    <p id="networkQuality">🟢 Excellent</p>
+                </div>
+                <div class="timer-pill">
+                    <span class="timer-icon">⏱</span>
+                    <span id="timer">00:00</span>
+                </div>
+            </div>
+        </header>
 
-        <h2>
-            Meeting Code:
-            <span id="meetingCode">{{ code }}</span>
-        </h2>
+        <main class="meeting-main">
+            <section class="video-panel">
+                <div class="stage-toolbar">
+                    <button id="startMeeting" class="primary-btn" type="button">Start Meeting</button>
+                    <p id="meetingDate" class="meeting-date"></p>
+                </div>
 
-        <p>
-            Host : {{ code }}
-        </p>
+                <div class="stage-area" id="videoGrid">
 
-        <button onclick="copyMeetingCode()" class="create-btn">
-            Copy Meeting Code
-        </button>
+                    <div class="local-video-card">
+                        <div id="localVideoLabel" class="video-label">
+                            {{ user_name }} (You)
+                        </div>
+                        <div id="localAvatar" class="avatar">
+                            <span class="avatar-icon">👤</span>
+                            <p>Camera Off</p>
+                        </div>
+                        <video id="localVideo" autoplay playsinline muted></video>
+                        <div id="micStatus" class="mic-indicator">🎤</div>
+                    </div>
+                </div>
+            </section>
 
-        <p id="copyMessage" class="copy-message"></p>
+            <aside class="meeting-sidebar">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h2>Participants</h2>
+                        <span id="participantCount" class="panel-badge">1</span>
+                    </div>
+                    <ul id="participantList">
+                        <li>You (Host)</li>
+                    </ul>
+                </section>
 
-        <br>
+                <section class="panel chat-panel">
+                    <div class="panel-heading">
+                        <h2>Chat</h2>
+                    </div>
+                    <div id="chatBox" class="chat-box" aria-live="polite"></div>
 
-        <button id="startMeeting" class="create-btn">
-            Start Meeting
-        </button>
+                    <div class="chat-input-row">
+                        <input type="text" id="chatInput" placeholder="Type a message...">
+                        <button id="sendMessage" class="send-btn" type="button">Send</button>
+                    </div>
+                </section>
+            </aside>
+        </main>
 
-        <div class="meeting-timer">
-            <h3>⏱ Meeting Duration</h3>
-            <h2 id="timer">00:00</h2>
+        <div class="control-bar" role="toolbar" aria-label="Meeting controls">
+            <button id="toggleMic" class="control-btn" type="button">
+                <i data-lucide="mic"></i>
+            </button>
+            <button id="toggleCamera" class="control-btn" type="button"><i data-lucide="video"></i></button>
+            <button id="shareScreen" class="control-btn" type="button"><i data-lucide="monitor-up"></i></button>
+            <button id="backCamera" class="control-btn" type="button"><i data-lucide="rotate-ccw"></i></button>
+            <button id="meetingSettings" class="control-btn" type="button">⚙ Settings</button>
+            <button id="endMeeting" class="control-btn end-btn" type="button"><i data-lucide="phone-off"></i></button>
+            <button id="raiseHand"><i data-lucide="hand"></i></button>
         </div>
 
-        <h3>Meeting Status :
-            <span id="meetingStatus">
-                Waiting to Start
-            </span>
-        </h3>
+        <!-- =========================
+     Meeting Settings Panel
+========================= -->
 
-        <div class="video-container">
-            <video id="localVideo" autoplay playsinline muted>
-            </video>
+        <div id="settingsPanel" class="settings-panel">
+
+            <div class="settings-header">
+                <h2>Meeting Settings</h2>
+
+                <button id="closeSettings" class="settings-close" type="button">
+                    ✕
+                </button>
+            </div>
+
+            <div class="settings-content">
+                <div class="settings-item">
+                    <span>🎤 Microphone</span>
+                    <span class="coming-soon">Coming Soon</span>
+                </div>
+
+                <div class="settings-item">
+                    <span>📷 Camera</span>
+                    <span class="coming-soon">Coming Soon</span>
+                </div>
+
+                <div class="settings-item">
+                    <span>🔊 Speaker</span>
+                    <span class="coming-soon">Coming Soon</span>
+                </div>
+
+                <div class="settings-item">
+                    <span>🌙 Theme</span>
+                    <span class="coming-soon">Coming Soon</span>
+                </div>
+
+                <div class="settings-item">
+                    <span>⌨ Shortcuts</span>
+                    <span class="coming-soon">Coming Soon</span>
+                </div>
+            </div>
         </div>
 
-        <div class="chat-container">
+        <footer class="meeting-footer">
+            <p>Google Meet Clone · Built for seamless collaboration</p>
+        </footer>
+    </div>
 
-            <h3>Meeting Chat</h3>
+    <input type="hidden" id="userId" value="{{ user_id }}">
+    <input type="hidden" id="userName" value="{{ user_name }}">
+    <input type="hidden" id="hostId" value="{{ host_id }}">
+    <span id="copyMessage" class="copy-message" aria-live="polite"></span>
 
-            <div id="chatBox" class="chat-box"></div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/static/js/script.js"></script>
 
-            <input type="text" id="chatInput" placeholder="Type a message...">
-
-            <button id="sendMessage" class="create-btn">
-                Send
-            </button>
-
-        </div>
-
-        <br>
-
-        <div class="meeting-controls">
-            <button id="toggleCamera" class="create-btn">
-                Turn Camera Off
-            </button>
-
-            <button id="toggleMic" class="join-btn">
-                Mute Microphone
-            </button>
-
-            <button id="shareScreen" class="create-btn">
-                Share Screen
-            </button>
-
-            <button id="backCamera" class="join-btn">
-                Back to Camera
-            </button>
-
-            <button id="endMeeting" class="create-btn">
-                End Meeting
-            </button>
-        </div>
-
-        <script src="/static/js/script.js"></script>
-
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 
 </html>

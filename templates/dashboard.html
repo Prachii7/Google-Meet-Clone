@@ -1,60 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-
+    <title>Google Meet Clone</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-
 <body>
+    <div class="dashboard-shell">
+        <div class="dashboard-container">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <p class="eyebrow">Workspace</p>
+                    <h1>Google Meet Clone</h1>
+                    <p>Host, join, and manage meetings from a polished collaboration hub.</p>
+                </div>
+                <div class="header-right">
+                    <div class="welcome-pill">Welcome, {{ user_name }} 👋</div>
+                </div>
+            </header>
 
-    <div class="dashboard-container">
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">🎥</div>
+                    <h2>Meet</h2>
+                    <p>Create a fresh room in seconds.</p>
+                    <a href="#meeting-section" class="card-link">Open</a>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📜</div>
+                    <h2>History</h2>
+                    <p>Review prior meetings anytime.</p>
+                    <a href="/history" class="card-link">View History</a>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👤</div>
+                    <h2>Profile</h2>
+                    <p>Keep your account details current.</p>
+                    <a href="/profile" class="card-link">Open Profile</a>
+                </div>
+            </div>
 
-        <h1>Welcome to Google Meet Clone</h1>
+            <div class="dashboard-grid" id="meeting-section">
+                <div class="meeting-box">
+                    <div class="meeting-box-heading">
+                        <p class="eyebrow">Quick start</p>
+                        <h3>Create a New Meeting</h3>
+                    </div>
+                    <form action="/create-meeting" method="post">
+                        <button class="create-btn">➕ Create Meeting</button>
+                    </form>
+                </div>
 
-        <h2>Welcome {{ user_name }}</h2>
+                <div class="meeting-box">
+                    <div class="meeting-box-heading">
+                        <p class="eyebrow">Join instantly</p>
+                        <h3>Join an Existing Meeting</h3>
+                    </div>
+                    <form action="/join-meeting" method="post">
+                        <input type="text" name="meeting_code" placeholder="Enter Meeting Code" required>
+                        <button type="submit" class="join-btn">🚪 Join Meeting</button>
+                    </form>
 
-        <p>
-            Start a new meeting or join an existing one.
-        </p>
+                    <div class="dashboard-links">
+                        <a href="/history" class="history-btn">📜 Meeting History</a>
+                        <a href="/profile" class="profile-btn">👤 Profile</a>
+                        <a href="/logout" class="logout-btn">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
 
-        <div class="button-container">
-
-            <form action="/create-meeting" method="post">
-                <button class="create-btn">
-                    Create Meeting
-                </button>
-            </form>
-
-            <form action="/join-meeting" method="post">
-
-                <input type="text" name="meeting_code" placeholder="Enter Meeting Code" required>
-
-                <button class="join-btn">
-                    Join Meeting
-                </button>
-
-            </form>
-            <a href="/history" class="history-btn"
-                style="text-decoration:none; padding:15px; border-radius:8px; text-align:center; color:white;">Meeting
-                History</a>
-
-            <a href="/profile" class="profile-btn"
-                style="text-decoration:none; padding:15px; border-radius:8px; text-align:center; color:white;">
-                Profile
-            </a>
-
-
-            <a href="/logout" class="logout-btn"
-                style="text-decoration:none; padding:15px; border-radius:8px; text-align:center; color:white;">Logout</a>
-
+            <footer class="dashboard-footer">
+                <p>Google Meet Clone · Designed for thoughtful collaboration</p>
+            </footer>
         </div>
-
     </div>
-
 </body>
-
 </html>

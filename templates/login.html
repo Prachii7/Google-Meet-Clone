@@ -1,23 +1,35 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-
 <body>
-    <div class="dashboard-container">
-        <h1>Login</h1>
-        <form action="/login" method="post" class="form-container">
-            <label>Email</label>
-            <input type="email" name="email" required>
-            <label>Password</label>
-            <input type="password" name="password" required>
-            <button type="submit">Login</button>
-        </form>
+    <div class="auth-shell">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="brand-badge">G</div>
+                <div>
+                    <p class="eyebrow">Secure collaboration</p>
+                    <h1>Welcome back</h1>
+                </div>
+            </div>
+            <p class="auth-copy">Sign in to join your next meeting with confidence.</p>
+
+            <form action="/login" method="post" class="form-container">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" placeholder="you@example.com" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" placeholder="Enter your password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p class="auth-footer">New here? <a href="/register">Create an account</a></p>
+        </div>
     </div>
-
 </body>
-
 </html>

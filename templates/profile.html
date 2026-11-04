@@ -1,49 +1,50 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile</title>
-
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-
 <body>
-    <div class="dashboard-container">
-
-        <h1>👤 My Profile</h1>
-        <p>Your account information</p>
-
-        <div class="profile-card">
-
-            <div class="profile-row">
-                <strong>Name</strong>
-                <span>{{ user.name }}</span>
+    <div class="dashboard-shell">
+        <div class="dashboard-container">
+            <div class="profile-hero">
+                <div class="avatar-circle">{{ user.name[0] if user.name else "U" }}</div>
+                <div>
+                    <p class="eyebrow">Profile</p>
+                    <h1>My Profile</h1>
+                    <p>Everything you need to manage your workspace in one place.</p>
+                </div>
             </div>
 
-            <div class="profile-row">
-                <strong>Email</strong>
-                <span>{{ user.email }}</span>
+            <div class="profile-card">
+                <div class="profile-row">
+                    <strong>Name</strong>
+                    <span>{{ user.name }}</span>
+                </div>
+                <div class="profile-row">
+                    <strong>Email</strong>
+                    <span>{{ user.email }}</span>
+                </div>
+                <div class="profile-row">
+                    <strong>User ID</strong>
+                    <span>{{ user.id }}</span>
+                </div>
+                <div class="profile-row">
+                    <strong>Total Meetings</strong>
+                    <span>{{ meeting_count }}</span>
+                </div>
+                <div class="profile-status">
+                    <h3>Account Status</h3>
+                    <p>✅ Active user · Ready to collaborate</p>
+                </div>
             </div>
 
-            <div class="profile-row">
-                <strong>User ID</strong>
-                <span>{{ user.id }}</span>
+            <div class="profile-actions">
+                <a href="/dashboard" class="create-btn">Back to Dashboard</a>
             </div>
-
-            <div class="profile-row">
-                <strong>Total Meetings</strong>
-                <span>{{ meeting_count }}</span>
-            </div>
-
         </div>
-
-        <a href="/dashboard" class="create-btn"
-            style="display:inline-block; margin-top:25px; text-decoration:none; padding:15px 25px; border-radius:8px; color:white;">
-            Back to Dashboard
-        </a>
-
     </div>
-
 </body>
-
 </html>
