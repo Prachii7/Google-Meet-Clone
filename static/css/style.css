@@ -343,3 +343,16 @@ label {
     padding:10px;
     margin-bottom:10px;
 }
+
+.meeting-controls{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+#meetingStatus{
+    color:green;
+    font-weight:bold;
+}

@@ -20,6 +20,10 @@
             <span id="meetingCode">{{ code }}</span>
         </h2>
 
+        <p>
+            Host : {{ code }}
+        </p>
+
         <button onclick="copyMeetingCode()" class="create-btn">
             Copy Meeting Code
         </button>
@@ -36,6 +40,12 @@
             <h3>⏱ Meeting Duration</h3>
             <h2 id="timer">00:00</h2>
         </div>
+
+        <h3>Meeting Status :
+            <span id="meetingStatus">
+                Waiting to Start
+            </span>
+        </h3>
 
         <div class="video-container">
             <video id="localVideo" autoplay playsinline muted>
@@ -58,29 +68,29 @@
 
         <br>
 
-        <button id="toggleCamera" class="create-btn">
-            Turn Camera Off
-        </button>
+        <div class="meeting-controls">
+            <button id="toggleCamera" class="create-btn">
+                Turn Camera Off
+            </button>
 
-        <button id="toggleMic" class="join-btn">
-            Mute Microphone
-        </button>
+            <button id="toggleMic" class="join-btn">
+                Mute Microphone
+            </button>
 
-        <button id="shareScreen" class="create-btn">
-            Share Screen
-        </button>
+            <button id="shareScreen" class="create-btn">
+                Share Screen
+            </button>
 
-        <button id="backCamera" class="join-btn">
-            Back to Camera
-        </button>
+            <button id="backCamera" class="join-btn">
+                Back to Camera
+            </button>
 
-        <button id="endMeeting" class="create-btn">
-            End Meeting
-        </button>
+            <button id="endMeeting" class="create-btn">
+                End Meeting
+            </button>
+        </div>
 
-    </div>
-
-    <script src="/static/js/script.js"></script>
+        <script src="/static/js/script.js"></script>
 
 </body>
 

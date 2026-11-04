@@ -72,6 +72,7 @@ async function startCamera() {
 
 // Start Meeting
 document.getElementById("startMeeting").onclick = function () {
+    document.getElementById("meetingStatus").innerText = "Meeting Started";
 
     startTimer();
 
@@ -129,6 +130,7 @@ document.getElementById("toggleMic").onclick = function () {
 
 // End Meeting
 document.getElementById("endMeeting").onclick = function () {
+    document.getElementById("meetingStatus").innerText = "Meeting Ended";
 
     if (localStream) {
 
