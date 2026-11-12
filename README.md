@@ -1,6 +1,6 @@
-# MeetFlow - Google Meet Clone
+# MeetFlow
 
-MeetFlow is a FastAPI-powered Google Meet-style video conferencing application that combines session authentication, meeting creation and joining, real-time chat, WebSocket communication, and browser-based WebRTC audio/video conferencing.
+MeetFlow is a FastAPI-powered video conferencing application that combines session authentication, meeting creation and joining, real-time chat, WebSocket communication, and browser-based WebRTC audio/video conferencing.
 
 ## Project Overview
 
